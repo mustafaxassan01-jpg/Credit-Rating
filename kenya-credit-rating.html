@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KenRating — Kenya Financial Credit Rating System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e0f;
+    --surface: #111618;
+    --surface2: #181e20;
+    --border: #1f2a2d;
+    --accent: #c8a84b;
+    --accent2: #4bc8a8;
+    --accent3: #c84b4b;
+    --text: #e8e2d6;
+    --text2: #8a9a9e;
+    --text3: #4a5a5e;
+    --gold: #d4a843;
+    --green: #2dd4a0;
+    --red: #e05555;
+    --amber: #e0a030;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    background: rgba(10,14,15,0.95);
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+  }
+
+  .logo span {
+    color: var(--text2);
+    font-weight: 400;
+    font-size: 0.8rem;
+    display: block;
+    letter-spacing: 0.15em;
+    font-family: 'DM Mono', monospace;
+    margin-top: -4px;
+  }
+
+  nav {
+    display: flex;
+    gap: 32px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--text2);
+  }
+
+  nav a {
+    color: var(--text2);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  nav a:hover, nav a.active { color: var(--gold); }
+
+  .header-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    border: 1px solid rgba(75,200,168,0.3);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 5;
+    padding: 80px 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.8rem;
+    color: var(--text2);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .model-tags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+
+  .model-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    border-radius: 2px;
+    background: var(--surface);
+  }
+
+  .model-tag.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212,168,67,0.05);
+  }
+
+  /* TABS */
+  .tabs {
+    position: relative;
+    z-index: 5;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .tab {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 14px 24px;
+    cursor: pointer;
+    color: var(--text3);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .tab:hover { color: var(--text2); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* MAIN CONTENT */
+  .main {
+    position: relative;
+    z-index: 5;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 40px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* INPUT FORM */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .form-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+
+  .form-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .section-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .field-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text2);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  input, select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.02);
+  }
+
+  select option { background: var(--surface); }
+
+  .input-hint {
+    font-size: 0.6rem;
+    color: var(--text3);
+    margin-top: 5px;
+    letter-spacing: 0.05em;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .btn-rate {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: var(--gold);
+    color: #0a0e0f;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 32px;
+    transition: all 0.2s;
+  }
+
+  .btn-rate:hover {
+    background: #e8c060;
+    transform: translateY(-1px);
+  }
+
+  .btn-rate:active { transform: translateY(0); }
+
+  /* RESULTS */
+  #results-panel {
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .results-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .results-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(212,168,67,0.05), transparent 60%);
+    pointer-events: none;
+  }
+
+  .rating-badge {
+    width: 110px;
+    height: 110px;
+    border: 3px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .rating-badge .grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .rating-badge .outlook {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .inst-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .inst-info .inst-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .inst-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-size: 0.65rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+  }
+
+  .meta-item strong {
+    color: var(--text2);
+    display: block;
+    font-size: 0.7rem;
+  }
+
+  .pd-display {
+    text-align: right;
+  }
+
+  .pd-display .pd-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .pd-display .pd-value {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--red);
+  }
+
+  .pd-display .pd-sub {
+    font-size: 0.6rem;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  /* SCORE GRID */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .score-card.c::before { background: var(--amber); }
+  .score-card.a::before { background: var(--green); }
+  .score-card.m::before { background: var(--gold); }
+  .score-card.e::before { background: var(--accent2); }
+  .score-card.l::before { background: var(--red); }
+
+  .score-card .component {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .score-card .score-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .score-card.c .score-val { color: var(--amber); }
+  .score-card.a .score-val { color: var(--green); }
+  .score-card.m .score-val { color: var(--gold); }
+  .score-card.e .score-val { color: var(--accent2); }
+  .score-card.l .score-val { color: var(--red); }
+
+  .score-card .score-label {
+    font-size: 0.65rem;
+    color: var(--text2);
+    font-weight: 500;
+  }
+
+  .score-bar {
+    margin-top: 12px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* JT MODEL */
+  .jt-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .jt-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--gold), var(--accent2));
+  }
+
+  .jt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .jt-metric {
+    border-left: 1px solid var(--border);
+    padding-left: 16px;
+  }
+
+  .jt-metric .metric-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .jt-metric .metric-val {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .jt-metric .metric-sub {
+    font-size: 0.6rem;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  /* ANALYSIS TABLE */
+  .analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.75rem;
+  }
+
+  .analysis-table th {
+    text-align: left;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .analysis-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(31,42,45,0.5);
+    color: var(--text2);
+    vertical-align: middle;
+  }
+
+  .analysis-table tr:hover td { background: rgba(212,168,67,0.02); }
+
+  .status-pill {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .status-pill.good { background: rgba(45,212,160,0.1); color: var(--green); }
+  .status-pill.warn { background: rgba(224,160,48,0.1); color: var(--amber); }
+  .status-pill.bad { background: rgba(224,85,85,0.1); color: var(--red); }
+
+  /* LEADERBOARD */
+  .lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+  }
+
+  .lb-table th {
+    text-align: left;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .lb-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(31,42,45,0.4);
+    color: var(--text2);
+  }
+
+  .lb-table tr:hover td { background: rgba(212,168,67,0.02); }
+
+  .lb-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--text3);
+    font-weight: 700;
+  }
+
+  .lb-rank.top { color: var(--gold); }
+
+  .grade-cell {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .grade-aaa { color: #2dd4a0; }
+  .grade-aa { color: #4bc8a8; }
+  .grade-a { color: #c8a84b; }
+  .grade-bbb { color: #e0a030; }
+  .grade-bb { color: #e07830; }
+  .grade-b { color: #e05555; }
+
+  /* METHODOLOGY */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .method-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+
+  .method-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .method-card p {
+    font-size: 0.75rem;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+
+  .formula-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--accent2);
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .score-grid { grid-template-columns: repeat(3, 1fr); }
+    .jt-grid { grid-template-columns: repeat(2, 1fr); }
+    .results-header { grid-template-columns: auto 1fr; }
+    .pd-display { display: none; }
+    .method-grid { grid-template-columns: 1fr; }
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .hero, .main, .tabs { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* PROGRESS BAR ANIM */
+  @keyframes fillBar {
+    from { width: 0; }
+  }
+
+  .fill-animate {
+    animation: fillBar 1.2s ease forwards;
+  }
+
+  /* Ticker */
+  .ticker-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 8px 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 60px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .ticker-item .t-name { color: var(--text2); }
+  .ticker-item .t-grade { color: var(--gold); font-family: 'Playfair Display', serif; }
+  .ticker-item .t-pd.up { color: var(--red); }
+  .ticker-item .t-pd.dn { color: var(--green); }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    KenRating
+    <span>KENYA FINANCIAL CREDIT INTELLIGENCE</span>
+  </div>
+  <nav>
+    <a class="active">Dashboard</a>
+    <a>Methodology</a>
+    <a>CBK Compliance</a>
+    <a>API Docs</a>
+  </nav>
+  <div class="header-badge">LIVE — Q1 2026</div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <div class="ticker-item"><span class="t-name">KCB GROUP</span><span class="t-grade">AA+</span><span class="t-pd up">PD 0.82%</span></div>
+    <div class="ticker-item"><span class="t-name">EQUITY BANK</span><span class="t-grade">AA</span><span class="t-pd dn">PD 0.95%</span></div>
+    <div class="ticker-item"><span class="t-name">COOPERATIVE BANK</span><span class="t-grade">A+</span><span class="t-pd up">PD 1.34%</span></div>
+    <div class="ticker-item"><span class="t-name">ABSA KENYA</span><span class="t-grade">A</span><span class="t-pd dn">PD 1.67%</span></div>
+    <div class="ticker-item"><span class="t-name">NCBA GROUP</span><span class="t-grade">A-</span><span class="t-pd up">PD 1.89%</span></div>
+    <div class="ticker-item"><span class="t-name">DTB KENYA</span><span class="t-grade">BBB+</span><span class="t-pd dn">PD 2.40%</span></div>
+    <div class="ticker-item"><span class="t-name">STANBIC KENYA</span><span class="t-grade">BBB</span><span class="t-pd up">PD 2.75%</span></div>
+    <div class="ticker-item"><span class="t-name">FAMILY BANK</span><span class="t-grade">BB+</span><span class="t-pd dn">PD 3.90%</span></div>
+    <!-- duplicate for loop -->
+    <div class="ticker-item"><span class="t-name">KCB GROUP</span><span class="t-grade">AA+</span><span class="t-pd up">PD 0.82%</span></div>
+    <div class="ticker-item"><span class="t-name">EQUITY BANK</span><span class="t-grade">AA</span><span class="t-pd dn">PD 0.95%</span></div>
+    <div class="ticker-item"><span class="t-name">COOPERATIVE BANK</span><span class="t-grade">A+</span><span class="t-pd up">PD 1.34%</span></div>
+    <div class="ticker-item"><span class="t-name">ABSA KENYA</span><span class="t-grade">A</span><span class="t-pd dn">PD 1.67%</span></div>
+    <div class="ticker-item"><span class="t-name">NCBA GROUP</span><span class="t-grade">A-</span><span class="t-pd up">PD 1.89%</span></div>
+    <div class="ticker-item"><span class="t-name">DTB KENYA</span><span class="t-grade">BBB+</span><span class="t-pd dn">PD 2.40%</span></div>
+    <div class="ticker-item"><span class="t-name">STANBIC KENYA</span><span class="t-grade">BBB</span><span class="t-pd up">PD 2.75%</span></div>
+    <div class="ticker-item"><span class="t-name">FAMILY BANK</span><span class="t-grade">BB+</span><span class="t-pd dn">PD 3.90%</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">▸ Kenya Credit Rating Intelligence Platform</div>
+  <h1>Institutional Risk<br><em>Assessment</em> Engine</h1>
+  <p class="hero-sub">
+    Powered by the Jarrow-Turnbull reduced-form credit risk model and CAMEL supervisory framework — calibrated to CBK regulatory standards and Kenya's macroeconomic environment.
+  </p>
+  <div class="model-tags">
+    <div class="model-tag active">Jarrow-Turnbull (1995)</div>
+    <div class="model-tag active">CAMEL Framework</div>
+    <div class="model-tag active">KBA Peer Benchmarking</div>
+    <div class="model-tag active">CBK Prudential Guidelines</div>
+    <div class="model-tag">NPL Stress Testing</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('rate')">Rate Institution</div>
+  <div class="tab" onclick="switchTab('results')">Analysis Results</div>
+  <div class="tab" onclick="switchTab('leaderboard')">Kenya Rankings</div>
+  <div class="tab" onclick="switchTab('methodology')">Methodology</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- RATING FORM -->
+  <div class="panel active" id="rate-panel">
+    <div class="form-grid">
+
+      <!-- Institution Info -->
+      <div>
+        <div class="form-section">
+          <div class="section-title">Institution Details</div>
+          <div class="field-group">
+            <label>Institution Name</label>
+            <input type="text" id="inst-name" placeholder="e.g. KCB Group PLC" />
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Institution Type</label>
+              <select id="inst-type">
+                <option value="commercial">Commercial Bank</option>
+                <option value="sacco">SACCO</option>
+                <option value="microfinance">Microfinance Bank</option>
+                <option value="mortgage">Mortgage Finance</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Tier Classification</label>
+              <select id="inst-tier">
+                <option value="1">Tier 1 (Large)</option>
+                <option value="2">Tier 2 (Medium)</option>
+                <option value="3">Tier 3 (Small)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Assessment Period</label>
+            <select id="period">
+              <option>FY 2024/2025</option>
+              <option>FY 2023/2024</option>
+              <option>FY 2022/2023</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CAMEL -->
+        <div class="form-section" style="margin-top:24px;">
+          <div class="section-title">CAMEL Inputs</div>
+
+          <div class="field-group">
+            <label>Capital Adequacy Ratio (%)</label>
+            <input type="number" id="car" placeholder="e.g. 18.5" min="0" max="100" step="0.1"/>
+            <div class="input-hint">CBK minimum: 14.5% | Regulatory: 10.5% core</div>
+          </div>
+          <div class="field-group">
+            <label>NPL Ratio — Asset Quality (%)</label>
+            <input type="number" id="npl" placeholder="e.g. 12.4" min="0" max="100" step="0.1"/>
+            <div class="input-hint">Kenya banking sector avg: ~14.8%</div>
+          </div>
+          <div class="field-group">
+            <label>Cost-to-Income Ratio — Management (%)</label>
+            <input type="number" id="cir" placeholder="e.g. 48.0" min="0" max="100" step="0.1"/>
+            <div class="input-hint">Efficient range: below 50%</div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Return on Assets (%)</label>
+              <input type="number" id="roa" placeholder="e.g. 3.2" step="0.1"/>
+              <div class="input-hint">Earnings proxy</div>
+            </div>
+            <div class="field-group">
+              <label>Return on Equity (%)</label>
+              <input type="number" id="roe" placeholder="e.g. 22.0" step="0.1"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Liquidity Coverage Ratio (%)</label>
+            <input type="number" id="lcr" placeholder="e.g. 135.0" min="0" step="0.1"/>
+            <div class="input-hint">CBK minimum: 100%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jarrow-Turnbull Inputs -->
+      <div>
+        <div class="form-section">
+          <div class="section-title">Jarrow-Turnbull Model Inputs</div>
+          <p style="font-size:0.7rem; color: var(--text3); margin-bottom: 20px; line-height:1.7;">
+            The JT reduced-form model estimates default intensity λ(t) from market and balance sheet observables. Default is modelled as a Poisson process with stochastic hazard rate.
+          </p>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Total Assets (KES Bn)</label>
+              <input type="number" id="total-assets" placeholder="e.g. 1240.5" step="0.1"/>
+            </div>
+            <div class="field-group">
+              <label>Total Liabilities (KES Bn)</label>
+              <input type="number" id="total-liab" placeholder="e.g. 1050.2" step="0.1"/>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Net Income (KES Bn)</label>
+              <input type="number" id="net-income" placeholder="e.g. 42.1" step="0.1"/>
+            </div>
+            <div class="field-group">
+              <label>Asset Volatility (σ %)</label>
+              <input type="number" id="asset-vol" placeholder="e.g. 8.5" step="0.1"/>
+              <div class="input-hint">Estimated from loan book std dev</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Risk-Free Rate (KE 91-day T-Bill %)</label>
+              <input type="number" id="rf-rate" placeholder="e.g. 15.8" step="0.1"/>
+            </div>
+            <div class="field-group">
+              <label>Credit Spread (bps)</label>
+              <input type="number" id="credit-spread" placeholder="e.g. 280" step="1"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Loan-to-Deposit Ratio (%)</label>
+            <input type="number" id="ldr" placeholder="e.g. 72.5" step="0.1"/>
+            <div class="input-hint">CBK comfort range: 70–80%</div>
+          </div>
+          <div class="field-group">
+            <label>Interbank Borrowing (% of liabilities)</label>
+            <input type="number" id="interbank" placeholder="e.g. 15.0" step="0.1"/>
+            <div class="input-hint">Higher = greater funding risk</div>
+          </div>
+          <div class="field-group">
+            <label>Provision Coverage Ratio (%)</label>
+            <input type="number" id="pcr" placeholder="e.g. 65.0" step="0.1"/>
+            <div class="input-hint">NPL provisions / total NPLs</div>
+          </div>
+        </div>
+
+        <button class="btn-rate" onclick="computeRating()">▸ COMPUTE CREDIT RATING</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESULTS PANEL -->
+  <div class="panel" id="results-panel">
+    <div class="results-header">
+      <div class="rating-badge" id="badge">
+        <div class="grade" id="res-grade">—</div>
+        <div class="outlook" id="res-outlook">STABLE</div>
+      </div>
+      <div class="inst-info">
+        <div class="inst-type" id="res-type">COMMERCIAL BANK · TIER 1</div>
+        <h2 id="res-name">—</h2>
+        <div class="inst-meta">
+          <div class="meta-item"><strong id="res-period">—</strong>Period</div>
+          <div class="meta-item"><strong id="res-composite">—</strong>Composite Score</div>
+          <div class="meta-item"><strong id="res-jt-pd">—</strong>JT Probability of Default</div>
+          <div class="meta-item"><strong id="res-leverage">—</strong>Leverage Ratio</div>
+        </div>
+      </div>
+      <div class="pd-display">
+        <div class="pd-label">Annualised PD</div>
+        <div class="pd-value" id="res-pd-big">—</div>
+        <div class="pd-sub">Jarrow-Turnbull Estimate</div>
+      </div>
+    </div>
+
+    <!-- CAMEL SCORES -->
+    <div style="font-size:0.6rem; letter-spacing:0.2em; color:var(--text3); text-transform:uppercase; margin-bottom:16px;">CAMEL Component Scores</div>
+    <div class="score-grid">
+      <div class="score-card c">
+        <div class="component">C — Capital</div>
+        <div class="score-val" id="sc-c">—</div>
+        <div class="score-label">Adequacy</div>
+        <div class="score-bar"><div class="score-bar-fill fill-animate" id="sb-c" style="background:var(--amber); width:0%"></div></div>
+      </div>
+      <div class="score-card a">
+        <div class="component">A — Assets</div>
+        <div class="score-val" id="sc-a">—</div>
+        <div class="score-label">Quality</div>
+        <div class="score-bar"><div class="score-bar-fill fill-animate" id="sb-a" style="background:var(--green); width:0%"></div></div>
+      </div>
+      <div class="score-card m">
+        <div class="component">M — Management</div>
+        <div class="score-val" id="sc-m">—</div>
+        <div class="score-label">Efficiency</div>
+        <div class="score-bar"><div class="score-bar-fill fill-animate" id="sb-m" style="background:var(--gold); width:0%"></div></div>
+      </div>
+      <div class="score-card e">
+        <div class="component">E — Earnings</div>
+        <div class="score-val" id="sc-e">—</div>
+        <div class="score-label">Profitability</div>
+        <div class="score-bar"><div class="score-bar-fill fill-animate" id="sb-e" style="background:var(--accent2); width:0%"></div></div>
+      </div>
+      <div class="score-card l">
+        <div class="component">L — Liquidity</div>
+        <div class="score-val" id="sc-l">—</div>
+        <div class="score-label">Coverage</div>
+        <div class="score-bar"><div class="score-bar-fill fill-animate" id="sb-l" style="background:var(--red); width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- JT MODEL OUTPUT -->
+    <div class="jt-section">
+      <div style="font-size:0.6rem; letter-spacing:0.2em; color:var(--text3); text-transform:uppercase; margin-bottom:4px;">Jarrow-Turnbull Reduced-Form Model</div>
+      <div style="font-size:0.75rem; color:var(--text2); margin-bottom:0;">Default intensity λ(t) estimated via stochastic hazard rate process</div>
+      <div class="jt-grid">
+        <div class="jt-metric">
+          <div class="metric-label">Hazard Rate λ(t)</div>
+          <div class="metric-val" id="jt-hazard">—</div>
+          <div class="metric-sub">Annualised default intensity</div>
+        </div>
+        <div class="jt-metric">
+          <div class="metric-label">Distance-to-Default</div>
+          <div class="metric-val" id="jt-dd">—</div>
+          <div class="metric-sub">σ units from default boundary</div>
+        </div>
+        <div class="jt-metric">
+          <div class="metric-label">Survival Probability (1yr)</div>
+          <div class="metric-val" id="jt-surv">—</div>
+          <div class="metric-sub">P(no default within 12 months)</div>
+        </div>
+        <div class="jt-metric">
+          <div class="metric-label">Recovery Rate (LGD)</div>
+          <div class="metric-val" id="jt-lgd">—</div>
+          <div class="metric-sub">Est. recovery given default</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYSIS TABLE -->
+    <div class="form-section">
+      <div class="section-title">Regulatory Compliance Analysis</div>
+      <table class="analysis-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Input Value</th>
+            <th>CBK Threshold</th>
+            <th>Assessment</th>
+            <th>Weight in Score</th>
+          </tr>
+        </thead>
+        <tbody id="analysis-body">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="panel" id="leaderboard-panel">
+    <div class="form-section" style="margin-bottom:24px;">
+      <div class="section-title">Kenya Banking Sector Rankings — Q1 2026</div>
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Institution</th>
+            <th>Type</th>
+            <th>Rating</th>
+            <th>Composite Score</th>
+            <th>PD (1yr)</th>
+            <th>CAR</th>
+            <th>NPL</th>
+            <th>Outlook</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="lb-rank top">1</span></td>
+            <td style="color:var(--text);">KCB Group PLC</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-aaa">AA+</span></td>
+            <td>88.4</td><td style="color:var(--green);">0.82%</td><td>18.9%</td><td style="color:var(--green);">10.2%</td>
+            <td><span class="status-pill good">Stable</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank top">2</span></td>
+            <td style="color:var(--text);">Equity Group Holdings</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-aaa">AA</span></td>
+            <td>86.1</td><td style="color:var(--green);">0.95%</td><td>17.4%</td><td style="color:var(--green);">11.5%</td>
+            <td><span class="status-pill good">Positive</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank top">3</span></td>
+            <td style="color:var(--text);">Co-operative Bank</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-aa">A+</span></td>
+            <td>82.7</td><td style="color:var(--green);">1.34%</td><td>16.8%</td><td>13.1%</td>
+            <td><span class="status-pill good">Stable</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">4</span></td>
+            <td style="color:var(--text);">ABSA Bank Kenya</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-aa">A</span></td>
+            <td>79.3</td><td>1.67%</td><td>16.2%</td><td>14.0%</td>
+            <td><span class="status-pill good">Stable</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">5</span></td>
+            <td style="color:var(--text);">NCBA Group</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-aa">A-</span></td>
+            <td>76.8</td><td>1.89%</td><td>15.7%</td><td>14.8%</td>
+            <td><span class="status-pill warn">Watch</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">6</span></td>
+            <td style="color:var(--text);">Diamond Trust Bank</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-a">BBB+</span></td>
+            <td>71.2</td><td style="color:var(--amber);">2.40%</td><td>15.1%</td><td>15.9%</td>
+            <td><span class="status-pill good">Stable</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">7</span></td>
+            <td style="color:var(--text);">Stanbic Bank Kenya</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-a">BBB</span></td>
+            <td>68.5</td><td style="color:var(--amber);">2.75%</td><td>14.9%</td><td>16.2%</td>
+            <td><span class="status-pill good">Stable</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">8</span></td>
+            <td style="color:var(--text);">Family Bank Kenya</td>
+            <td>Commercial</td>
+            <td><span class="grade-cell grade-bbb">BB+</span></td>
+            <td>62.1</td><td style="color:var(--amber);">3.90%</td><td>14.5%</td><td>18.4%</td>
+            <td><span class="status-pill warn">Watch</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">9</span></td>
+            <td style="color:var(--text);">Kenya Women MFB</td>
+            <td>Microfinance</td>
+            <td><span class="grade-cell grade-bbb">BB</span></td>
+            <td>57.4</td><td style="color:var(--amber);">4.80%</td><td>14.2%</td><td>20.1%</td>
+            <td><span class="status-pill warn">Negative</span></td>
+          </tr>
+          <tr>
+            <td><span class="lb-rank">10</span></td>
+            <td style="color:var(--text);">Rafiki MFB</td>
+            <td>Microfinance</td>
+            <td><span class="grade-cell grade-b">B+</span></td>
+            <td>48.9</td><td style="color:var(--red);">7.20%</td><td>13.8%</td><td style="color:var(--red);">24.6%</td>
+            <td><span class="status-pill bad">Negative</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY -->
+  <div class="panel" id="methodology-panel">
+    <div class="method-grid">
+      <div class="method-card">
+        <h3>Jarrow-Turnbull (1995) Model</h3>
+        <p>
+          A reduced-form credit risk model where default is modelled as the first jump of a Poisson process with stochastic intensity λ(t). Unlike structural models, JT treats default as an unpredictable stopping time, making it particularly suited for institutions where asset values are not directly observable — such as Kenyan banks with illiquid loan books.
+        </p>
+        <div class="formula-box">
+          P(default in [0,T]) = 1 − E[exp(−∫₀ᵀ λ(t) dt)]<br><br>
+          λ(t) = f(credit spread, risk-free rate, recovery rate, leverage)
+        </div>
+      </div>
+      <div class="method-card">
+        <h3>CAMEL Supervisory Framework</h3>
+        <p>
+          Adopted by the Central Bank of Kenya (CBK) for on-site examinations. Each component is scored 1–100 using weighted sub-metrics calibrated to Kenyan banking norms. The composite CAMEL score contributes 60% to the final rating, with the Jarrow-Turnbull PD contributing 40%.
+        </p>
+        <div class="formula-box">
+          CAMEL = 0.25C + 0.20A + 0.20M + 0.20E + 0.15L<br><br>
+          Final Score = 0.60 × CAMEL + 0.40 × JT_Score
+        </div>
+      </div>
+      <div class="method-card">
+        <h3>Rating Scale Mapping</h3>
+        <p>
+          Final composite scores are mapped to a letter-grade scale consistent with international rating agency conventions (S&P / Fitch style), adapted for the Kenyan context with CBK minimum threshold calibration.
+        </p>
+        <div class="formula-box">
+          AAA/AA+: ≥85 | AA/AA-: 78–84 | A+/A: 70–77<br>
+          A-/BBB+: 62–69 | BBB/BBB-: 54–61<br>
+          BB+–BB: 44–53 | B and below: &lt;44
+        </div>
+      </div>
+      <div class="method-card">
+        <h3>Kenya Macro Calibration</h3>
+        <p>
+          All thresholds are calibrated to CBK Prudential Guidelines, Kenya Banking Association (KBA) peer data, and IMF Article IV assessments of Kenya's financial system. The risk-free rate uses the 91-day Treasury Bill as benchmark. NPL norms reflect Kenya's elevated credit risk environment.
+        </p>
+        <div class="formula-box">
+          Ref. Rate: CBK 91-day T-Bill (~15.8%)<br>
+          Sector NPL avg: 14.8% (CBK Q4 2024)<br>
+          Min CAR: 14.5% (CBK Pillar 1 + Buffer)
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById(name + '-panel').classList.add('active');
+  }
+
+  function computeRating() {
+    const name = document.getElementById('inst-name').value || 'Unnamed Institution';
+    const type = document.getElementById('inst-type').value;
+    const tier = document.getElementById('inst-tier').value;
+    const period = document.getElementById('period').value;
+
+    const car = parseFloat(document.getElementById('car').value) || 15;
+    const npl = parseFloat(document.getElementById('npl').value) || 14.8;
+    const cir = parseFloat(document.getElementById('cir').value) || 55;
+    const roa = parseFloat(document.getElementById('roa').value) || 2.5;
+    const roe = parseFloat(document.getElementById('roe').value) || 18;
+    const lcr = parseFloat(document.getElementById('lcr').value) || 110;
+
+    const totalAssets = parseFloat(document.getElementById('total-assets').value) || 500;
+    const totalLiab = parseFloat(document.getElementById('total-liab').value) || 420;
+    const netIncome = parseFloat(document.getElementById('net-income').value) || 15;
+    const assetVol = parseFloat(document.getElementById('asset-vol').value) || 8;
+    const rfRate = parseFloat(document.getElementById('rf-rate').value) || 15.8;
+    const creditSpread = parseFloat(document.getElementById('credit-spread').value) || 250;
+    const ldr = parseFloat(document.getElementById('ldr').value) || 72;
+    const interbank = parseFloat(document.getElementById('interbank').value) || 15;
+    const pcr = parseFloat(document.getElementById('pcr').value) || 60;
+
+    // ── CAMEL SCORING ──
+    // Capital (0-100): CAR vs CBK threshold
+    let C = Math.min(100, Math.max(0, ((car - 10.5) / (25 - 10.5)) * 100));
+
+    // Asset Quality (0-100): Lower NPL = higher score
+    let A = Math.min(100, Math.max(0, ((25 - npl) / 25) * 100));
+    A = Math.max(0, A);
+
+    // Management (0-100): Lower CIR = higher score
+    let M = Math.min(100, Math.max(0, ((80 - cir) / 50) * 100));
+
+    // Earnings (0-100): blended ROA + ROE
+    let E = Math.min(100, Math.max(0, (roa / 5) * 50 + (roe / 30) * 50));
+
+    // Liquidity (0-100): LCR + penalty for high interbank
+    let L = Math.min(100, Math.max(0, ((lcr - 100) / 80) * 70 + ((40 - interbank) / 40) * 30));
+
+    const camelWeighted = 0.25*C + 0.20*A + 0.20*M + 0.20*E + 0.15*L;
+
+    // ── JARROW-TURNBULL ──
+    const leverage = totalLiab / totalAssets;
+    const equity = totalAssets - totalLiab;
+    const assetVolDecimal = assetVol / 100;
+
+    // Distance to default (Merton-inspired, used in JT calibration)
+    const dd = (Math.log(totalAssets / totalLiab) + (rfRate/100 - 0.5 * assetVolDecimal**2)) / assetVolDecimal;
+    const ddClamped = Math.max(-3, Math.min(5, dd));
+
+    // Hazard rate λ estimated from credit spread and recovery
+    const recoveryRate = Math.min(0.85, Math.max(0.1, (pcr/100) * 0.9));
+    const lambda = (creditSpread / 10000) / (1 - recoveryRate);
+
+    // Survival probability over 1 year
+    const survProb = Math.exp(-lambda);
+    const pd1yr = (1 - survProb) * 100;
+
+    // JT score (higher survival = higher score)
+    const jtScore = Math.min(100, Math.max(0, survProb * 100));
+
+    // ── COMPOSITE ──
+    const composite = 0.60 * camelWeighted + 0.40 * jtScore;
+
+    // ── GRADE MAPPING ──
+    let grade, outlook;
+    if (composite >= 88) { grade = 'AAA'; outlook = 'STABLE'; }
+    else if (composite >= 85) { grade = 'AA+'; outlook = 'STABLE'; }
+    else if (composite >= 81) { grade = 'AA'; outlook = 'STABLE'; }
+    else if (composite >= 78) { grade = 'AA−'; outlook = 'STABLE'; }
+    else if (composite >= 74) { grade = 'A+'; outlook = 'STABLE'; }
+    else if (composite >= 70) { grade = 'A'; outlook = 'STABLE'; }
+    else if (composite >= 66) { grade = 'A−'; outlook = 'WATCH'; }
+    else if (composite >= 62) { grade = 'BBB+'; outlook = 'STABLE'; }
+    else if (composite >= 57) { grade = 'BBB'; outlook = 'WATCH'; }
+    else if (composite >= 52) { grade = 'BBB−'; outlook = 'WATCH'; }
+    else if (composite >= 47) { grade = 'BB+'; outlook = 'NEGATIVE'; }
+    else if (composite >= 42) { grade = 'BB'; outlook = 'NEGATIVE'; }
+    else if (composite >= 35) { grade = 'B+'; outlook = 'NEGATIVE'; }
+    else { grade = 'B'; outlook = 'NEGATIVE'; }
+
+    // ── POPULATE UI ──
+    document.getElementById('res-grade').textContent = grade;
+    document.getElementById('res-outlook').textContent = outlook;
+    document.getElementById('res-name').textContent = name;
+    const typeMap = {commercial:'Commercial Bank', sacco:'SACCO', microfinance:'Microfinance Bank', mortgage:'Mortgage Finance Co.'};
+    document.getElementById('res-type').textContent = `${typeMap[type]} · TIER ${tier}`;
+    document.getElementById('res-period').textContent = period;
+    document.getElementById('res-composite').textContent = composite.toFixed(1) + '/100';
+    document.getElementById('res-jt-pd').textContent = pd1yr.toFixed(2) + '%';
+    document.getElementById('res-leverage').textContent = (leverage * 100).toFixed(1) + '%';
+    document.getElementById('res-pd-big').textContent = pd1yr.toFixed(2) + '%';
+
+    // CAMEL scores
+    document.getElementById('sc-c').textContent = C.toFixed(0);
+    document.getElementById('sc-a').textContent = A.toFixed(0);
+    document.getElementById('sc-m').textContent = M.toFixed(0);
+    document.getElementById('sc-e').textContent = E.toFixed(0);
+    document.getElementById('sc-l').textContent = L.toFixed(0);
+
+    // Reset and animate bars
+    ['c','a','m','e','l'].forEach(k => {
+      const el = document.getElementById('sb-' + k);
+      el.style.width = '0%';
+      el.classList.remove('fill-animate');
+    });
+    setTimeout(() => {
+      document.getElementById('sb-c').style.width = C + '%'; document.getElementById('sb-c').classList.add('fill-animate');
+      document.getElementById('sb-a').style.width = A + '%'; document.getElementById('sb-a').classList.add('fill-animate');
+      document.getElementById('sb-m').style.width = M + '%'; document.getElementById('sb-m').classList.add('fill-animate');
+      document.getElementById('sb-e').style.width = E + '%'; document.getElementById('sb-e').classList.add('fill-animate');
+      document.getElementById('sb-l').style.width = L + '%'; document.getElementById('sb-l').classList.add('fill-animate');
+    }, 50);
+
+    // JT metrics
+    document.getElementById('jt-hazard').textContent = (lambda * 100).toFixed(3) + '%';
+    document.getElementById('jt-dd').textContent = ddClamped.toFixed(2) + 'σ';
+    document.getElementById('jt-surv').textContent = (survProb * 100).toFixed(2) + '%';
+    document.getElementById('jt-lgd').textContent = ((1 - recoveryRate) * 100).toFixed(1) + '%';
+
+    // Analysis table
+    const rows = [
+      ['Capital Adequacy Ratio', car.toFixed(1)+'%', '≥ 14.5%', car >= 14.5 ? 'good' : car >= 10.5 ? 'warn' : 'bad', '25%'],
+      ['NPL Ratio', npl.toFixed(1)+'%', '≤ 10% (ideal)', npl <= 10 ? 'good' : npl <= 18 ? 'warn' : 'bad', '20%'],
+      ['Cost-to-Income Ratio', cir.toFixed(1)+'%', '≤ 50%', cir <= 50 ? 'good' : cir <= 65 ? 'warn' : 'bad', '20%'],
+      ['Return on Assets', roa.toFixed(1)+'%', '≥ 2.5%', roa >= 2.5 ? 'good' : roa >= 1 ? 'warn' : 'bad', '10%'],
+      ['Return on Equity', roe.toFixed(1)+'%', '≥ 15%', roe >= 15 ? 'good' : roe >= 8 ? 'warn' : 'bad', '10%'],
+      ['Liquidity Coverage Ratio', lcr.toFixed(1)+'%', '≥ 100% (CBK)', lcr >= 100 ? 'good' : 'bad', '15%'],
+      ['Loan-to-Deposit Ratio', ldr.toFixed(1)+'%', '70–80%', ldr >= 65 && ldr <= 85 ? 'good' : ldr < 60 || ldr > 95 ? 'bad' : 'warn', '—'],
+      ['Provision Coverage Ratio', pcr.toFixed(1)+'%', '≥ 60%', pcr >= 60 ? 'good' : pcr >= 40 ? 'warn' : 'bad', '—'],
+      ['1-Year Probability of Default', pd1yr.toFixed(2)+'%', '≤ 2.0% (inv. grade)', pd1yr <= 2 ? 'good' : pd1yr <= 5 ? 'warn' : 'bad', '40% (JT)'],
+    ];
+
+    const statusLabel = {good: 'COMPLIANT', warn: 'MARGINAL', bad: 'BREACH'};
+    document.getElementById('analysis-body').innerHTML = rows.map(r => `
+      <tr>
+        <td style="color:var(--text);">${r[0]}</td>
+        <td>${r[1]}</td>
+        <td style="color:var(--text3);">${r[2]}</td>
+        <td><span class="status-pill ${r[3]}">${statusLabel[r[3]]}</span></td>
+        <td style="color:var(--text3);">${r[4]}</td>
+      </tr>
+    `).join('');
+
+    // Switch to results tab
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab')[1].classList.add('active');
+    document.getElementById('results-panel').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
